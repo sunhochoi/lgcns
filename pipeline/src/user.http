@@ -1,0 +1,114 @@
+@baseUrl=http://localhost:8080/api/users
+
+### regist user
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "email": "admin2@gmail.com",
+  "name": "admin2",
+  "passwd": "password123"
+}
+
+### regist user2
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+"email": "admin@gmail.com",
+"name": "admin",
+"passwd": "password123"
+}
+
+### regist user3
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "email": "hong@gmail.com",
+  "name": "hong",
+  "passwd": "password123"
+}
+
+### login
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+username = admin@gmail.com &
+password = password123
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+
+### login
+POST {{baseUrl}}/api/users/login
+Content-Type: application/x-www-form-urlencoded
+
+username=admin@gmail.com&password=password123
+
+> {%
+    // 로그인 성공 시 전역 변수에 accessToken 값을 저장합니다.
+    client.global.set("auth_token", response.body.accessToken);
+    client.log("토큰 저장 완료: " + client.global.get("auth_token"));
+%}
+
+
+### user info (admin only)
+GET {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}
+
+### user profile
+GET {{baseUrl}}/profile
+Authorization: Bearer {{auth_token}}
+
+
+
+### edit name
+PUT {{baseUrl}}/edit-profile
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "name": "admin-new"
+}
+
+### edit-role
+PATCH {{baseUrl}}/3/roles
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "roles": ["ROLE_USER", "ROLE_ADMIN"]
+}
+
+
+### edit-role
+PATCH {{baseUrl}}/4/roles
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "roles": ["ROLE_USER", "ROLE_ADMIN"]
+}
+
+
+### edit-role
+PATCH {{baseUrl}}/2/roles
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "roles": ["ROLE_USER"]
+}
+### login admin2
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+username = admin2@gmail.com &
+password = password123
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
